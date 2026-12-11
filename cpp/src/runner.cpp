@@ -35,7 +35,7 @@ RunReport run_case(const CaseSpec& spec, double time_limit_ms, bool asan_build) 
   g.allocate(spec.nx, spec.ny, spec.x0, spec.x1, spec.y0, spec.y1);
   rep.hx = g.hx;
   rep.hy = g.hy;
-  load_field(g, spec.field);
+  load_field(g, spec.field, spec.skew_x, spec.skew_y);
 
   if (spec.force_oob) {
     rep.oob_triggered = true;

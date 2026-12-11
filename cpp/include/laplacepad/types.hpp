@@ -30,6 +30,10 @@ struct CaseSpec {
   bool ignore_residual_gate = false;
   bool expect_diverge = false;
   double time_budget_scale = 1.0;
+  // 边载/源项整体平移的量。参考场不平移，所以平移场余量仍自洽，
+  // 但对照会整片偏到一侧 —— 用来演练「余量绿、对照红」的红档。
+  double skew_x = 0.0;
+  double skew_y = 0.0;
 };
 
 struct GateResult {

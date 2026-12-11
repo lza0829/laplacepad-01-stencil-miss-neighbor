@@ -25,7 +25,8 @@ static double source_at(FieldKind kind, double x, double y) {
       return 4.0;
     case FieldKind::SineMode: {
       const double pi = 3.141592653589793;
-      return 2.0 * pi * pi * std::sin(pi * x) * std::sin(pi * y);
+      // Δ(sin πx·sin πy) = -2π²·sin πx·sin πy
+      return -2.0 * pi * pi * std::sin(pi * x) * std::sin(pi * y);
     }
     case FieldKind::ZeroInterior:
       return 0.0;
@@ -33,16 +34,19 @@ static double source_at(FieldKind kind, double x, double y) {
   return 0.0;
 }
 
-void load_field(Grid& g, FieldKind kind) {
+void load_field(Grid& g, FieldKind kind, double skew_x, double skew_y) {
   for (int j = 0; j <= g.ny + 1; ++j) {
     for (int i = 0; i <= g.nx + 1; ++i) {
       const double x = g.x0 + i * g.hx;
       const double y = g.y0 + j * g.hy;
+      // 边载与源项取平移后的物理坐标；参考场取未平移坐标。
+      const double xs = x + skew_x;
+      const double ys = y + skew_y;
       const int k = g.idx(i, j);
-      g.f[k] = source_at(kind, x, y);
+      g.f[k] = source_at(kind, xs, ys);
       const bool border = (i == 0 || j == 0 || i == g.nx + 1 || j == g.ny + 1);
       if (border) {
-        g.u[k] = exact_at(kind, x, y);
+        g.u[k] = exact_at(kind, xs, ys);
       } else {
         g.u[k] = 0.0;  // cold start interior
       }

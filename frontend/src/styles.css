@@ -160,6 +160,27 @@ body {
   box-shadow: inset 0 -3px 0 var(--accent);
 }
 
+/* 芯片上的整包取向：不让隔壁工况的绿盖住本工况的红 */
+.chip.v-ok span::after {
+  content: " · 齐";
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.chip.v-bad span::after {
+  content: " · 未齐";
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.chip.v-bad {
+  border-color: #e0a4a4;
+}
+
+.chip.v-ok {
+  border-color: #9bc9b0;
+}
+
 /* —— 主区：大格场 + 右侧窄裁决条（不是三栏弦笼） —— */
 .hero {
   display: grid;

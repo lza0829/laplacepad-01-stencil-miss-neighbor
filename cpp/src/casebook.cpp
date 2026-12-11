@@ -43,6 +43,16 @@ std::vector<CaseSpec> all_cases() {
   add({"bypass_residual", "余量旁路演练", 16, 16, 0, 1, 0, 1, FieldKind::SineMode,
        RelaxKind::Jacobi, 1.0, 30, 1e-12, 1e-2, 1e-2, false, true, false, 1.0});
 
+  // —— 偏斜红档：边载/源项整体平移，参考场不平移 ——
+  // 余量（PDE 自洽）仍在门内，但对照整片偏到一侧，故范数对读必红。
+  add({"harmonic_skew", "交乘偏斜", 24, 24, 0, 1, 0, 1, FieldKind::HarmonicXY,
+       RelaxKind::GaussSeidel, 1.0, 5000, 1e-6, 5e-3, 5e-3, false, false, false, 1.0,
+       0.2, 0.0});
+
+  add({"sine_skew", "正弦偏斜", 28, 28, 0, 1, 0, 1, FieldKind::SineMode,
+       RelaxKind::GaussSeidel, 1.0, 8000, 2e-5, 1e-2, 1e-2, false, false, false, 1.0,
+       0.2, 0.0});
+
   return v;
 }
 
